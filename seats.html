@@ -21,55 +21,77 @@
     --gold:#B8924A; --gold-soft:#E9DCC0; --line:#E4D8BF;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--ink);font-family:"Noto Serif TC",serif;line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--bg);color:var(--ink);font-family:"Noto Serif TC",serif;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
   .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-  nav{position:sticky;top:0;z-index:10;background:rgba(247,242,230,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  nav{position:sticky;top:0;z-index:10;background:rgba(247,242,230,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
   .logo{font-family:"Great Vibes",cursive;font-size:28px;color:var(--gold);text-decoration:none}
   .back{font-size:15px;text-decoration:none;color:var(--muted);letter-spacing:.1em}
   .back:hover{color:var(--gold)}
-  section.block{padding:48px 0 64px}
-  h2{text-align:center;font-weight:600;font-size:26px;letter-spacing:.4em;margin-bottom:6px}
-  h2 + .en{text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);letter-spacing:.2em;margin-bottom:28px}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;letter-spacing:.15em;font-family:inherit;font-size:15px;background:transparent;transition:.2s;cursor:pointer;white-space:nowrap}
+
+  section.block{padding:40px 0 56px}
+  h2{text-align:center;font-weight:600;font-size:26px;letter-spacing:.4em;margin-bottom:4px}
+  h2 + .en{text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--gold);letter-spacing:.2em;margin-bottom:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 24px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;letter-spacing:.15em;font-family:inherit;font-size:15px;background:transparent;transition:.2s;cursor:pointer;white-space:nowrap}
   .btn:hover{background:var(--gold);color:#fff}
   .btn.solid{background:var(--gold);color:#fff}
   .btn.solid:hover{background:#9E7B39}
 
-  .search{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 22px;text-align:center}
-  .search p.tip{color:var(--muted);font-size:14px;margin-bottom:14px}
-  .search form{display:flex;gap:10px}
-  .search input{flex:1;min-width:0;font:inherit;font-size:17px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);outline:none}
+  .search{max-width:520px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px;text-align:center;box-shadow:0 4px 20px -12px rgba(74,58,42,.15)}
+  .search p.tip{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .search form{display:flex;gap:8px}
+  .search input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);outline:none}
   .search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
-  .result{min-height:1.8em;margin-top:16px;font-size:16px}
-  .result strong{color:var(--gold);font-size:28px;font-weight:600;letter-spacing:.05em}
-  .result .muted{color:var(--muted);font-size:14px}
-  .result .miss{color:#B5524A}
+  .result:empty{display:none}
+  .result{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:15px}
+  .result strong{color:var(--gold);font-size:28px;font-weight:600;letter-spacing:.05em;line-height:1.3}
+  .result .sub{display:inline-block;margin-left:6px;font-size:14px;color:var(--muted);font-weight:400}
+  .result .muted{color:var(--muted);font-size:13px}
+  .result .miss{color:#B5524A;font-weight:600}
 
-  .plan{max-width:1000px;margin:28px auto 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto}
-  .plan svg{display:block;width:100%;min-width:640px;height:auto;font-family:"Noto Serif TC",serif}
-  .plan-hint{display:none;text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+  .plan-box{max-width:1000px;margin:20px auto 0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 4px 20px -12px rgba(74,58,42,.15)}
+  .plan-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 6px 8px;font-size:13px;color:var(--muted)}
+  .zoom-btn{display:none;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+  .zoom-btn:hover,.zoom-btn.on{border-color:var(--gold);color:var(--gold)}
+  .plan{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;background:#FBF8F1}
+  .plan svg{display:block;width:100%;height:auto;font-family:"Noto Serif TC",serif}
+  .plan.zoom svg{min-width:740px}
   .t circle{stroke:#fff;stroke-width:3;transition:.3s}
-  .t text{fill:#3B2F22;font-size:14px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-  .t.m circle{fill:#F9BC57}.t.f circle{fill:#FF6EC7}.t.b circle{fill:#22BFD8}.t.r circle{fill:#C9C5C0}
-  .plan.found .t:not(.on){opacity:.28}
-  .t.on circle{stroke:#E0473A;stroke-width:4.5}
-  .t.on .ring{fill:none;stroke:#E0473A;stroke-width:3.5;animation:pulse 1.6s ease-out infinite;transform-box:fill-box;transform-origin:center}
-  @keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.55);opacity:0}}
-  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-top:14px;color:var(--muted);font-size:14px}
-  .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-  .note{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
-  .foot{text-align:center;margin-top:28px}
-  footer{text-align:center;padding:36px 0 48px;border-top:1px solid var(--line)}
-  footer .script{font-family:"Great Vibes",cursive;font-size:40px;color:var(--gold);line-height:1.1}
-  footer p{color:var(--muted);letter-spacing:.25em;font-size:14px}
+  .t text{fill:#3A2C1E;font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .t text.num{font-size:16px}
+  .t.m circle{fill:#F5C26B}.t.f circle{fill:#F29BB8}.t.b circle{fill:#6AC4D8}.t.r circle{fill:#D3CEC7}
+  .plan.found .t:not(.on){opacity:.26}
+  .t.on circle{stroke:#D93829;stroke-width:5}
+  .t.on .ring{fill:none;stroke:#D93829;stroke-width:4;animation:pulse 1.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  @keyframes pulse{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.6);opacity:0}}
+
+  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:12px;color:var(--muted);font-size:13px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+  .note{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+  .foot{text-align:center;margin-top:24px}
+  footer{text-align:center;padding:32px 0 42px;border-top:1px solid var(--line)}
+  footer .script{font-family:"Great Vibes",cursive;font-size:38px;color:var(--gold);line-height:1.1}
+  footer p{color:var(--muted);letter-spacing:.25em;font-size:13px}
+
   @media (max-width:640px){
-    section.block{padding:32px 0 48px}
-    h2{font-size:22px;letter-spacing:.3em}
-    .search{padding:20px 14px}
-    .btn{padding:10px 18px}
-    .plan-hint{display:block}
+    .wrap{padding:0 12px}
+    nav .wrap{height:48px}
+    .logo{font-size:24px}
+    .back{font-size:14px}
+    section.block{padding:20px 0 36px}
+    h2{font-size:21px;letter-spacing:.3em}
+    h2 + .en{font-size:14px;margin-bottom:16px}
+    .search{padding:14px 14px;border-radius:12px}
+    .search p.tip{font-size:13px;margin-bottom:10px}
+    .search input{padding:9px 14px;font-size:16px}
+    .btn{padding:9px 18px;font-size:14px}
+    .result strong{font-size:24px}
+    .plan-box{margin-top:14px;padding:6px;border-radius:12px}
+    .plan-bar{padding:2px 4px 6px;font-size:12px}
+    .zoom-btn{display:inline-flex}
+    .legend{gap:4px 12px;font-size:12px;margin-top:10px}
+    .foot{margin-top:20px}
   }
 </style>
 </head>
@@ -88,7 +110,7 @@
     <div class="en">Find Your Table</div>
 
     <div class="search">
-      <p class="tip">請輸入您的<strong>完整姓名</strong>（與出席表單上填寫的相同）</p>
+      <p class="tip">請輸入<strong>完整姓名</strong>（與出席表單填寫相同）</p>
       <form id="f" autocomplete="off">
         <input id="q" type="search" placeholder="例如：王小明" aria-label="姓名" enterkeyhint="search">
         <button class="btn solid" type="submit">查詢</button>
@@ -96,35 +118,40 @@
       <div class="result" id="res" aria-live="polite"></div>
     </div>
 
-    <div class="plan" id="plan">
-      <svg viewBox="0 0 1000 560" role="img" aria-label="高雄洲際酒店 3F 大宴會廳 座位平面圖">
-        <rect x="2" y="2" width="996" height="556" rx="10" fill="#FBF8F1" stroke="#E4D8BF" stroke-width="2"/>
-        <!-- 舞台、控台 -->
-        <rect x="380" y="14" width="210" height="80" fill="#fff" stroke="#BDB2A0"/>
-        <text x="485" y="58" text-anchor="middle" font-size="16" fill="#8A7A66">舞台</text>
-        <text x="612" y="58" text-anchor="middle" font-size="13" fill="#8A7A66">控台</text>
-        <!-- 柱子 -->
-        <g fill="#3A3A3A"><rect x="190" y="70" width="46" height="46"/><rect x="706" y="70" width="46" height="46"/>
-          <rect x="190" y="292" width="46" height="46"/><rect x="706" y="292" width="46" height="46"/></g>
-        <!-- 紅毯 -->
-        <rect x="449" y="206" width="48" height="292" fill="#D3122F"/>
-        <!-- 主桌 -->
-        <g><circle cx="474" cy="144" r="32" fill="#fff" stroke="#9A8E7C" stroke-width="2"/>
-          <text x="474" y="144" text-anchor="middle" dominant-baseline="central" font-size="16" fill="#4A3A2A">主</text></g>
-        <!-- 入口、出口 -->
-        <text x="474" y="530" text-anchor="middle" font-size="18" fill="#4A3A2A" font-weight="600">▲ 新人入口</text>
-        <text x="840" y="530" text-anchor="middle" font-size="15" fill="#B5524A">⇅ 出入口</text>
-        <text x="950" y="400" text-anchor="middle" font-size="14" fill="#8A7A66" writing-mode="tb">無酒精雞尾酒</text>
-        <g id="tables"></g>
-      </svg>
+    <div class="plan-box">
+      <div class="plan-bar">
+        <span id="planTitle">高雄洲際酒店 3F 大宴會廳</span>
+        <button type="button" class="zoom-btn" id="zoomBtn" aria-pressed="false">放大細看</button>
+      </div>
+      <div class="plan" id="plan">
+        <svg viewBox="0 0 1000 560" role="img" aria-label="高雄洲際酒店 3F 大宴會廳 座位平面圖">
+          <!-- 舞台、控台 -->
+          <rect x="380" y="14" width="210" height="76" rx="6" fill="#fff" stroke="#CFC4B2" stroke-width="1.5"/>
+          <text x="485" y="56" text-anchor="middle" font-size="16" fill="#8A7A66" font-weight="600">舞台</text>
+          <text x="615" y="56" text-anchor="middle" font-size="13" fill="#8A7A66">控台</text>
+          <!-- 柱子 -->
+          <g fill="#4A4540"><rect x="190" y="70" width="46" height="46" rx="4"/><rect x="706" y="70" width="46" height="46" rx="4"/>
+            <rect x="190" y="292" width="46" height="46" rx="4"/><rect x="706" y="292" width="46" height="46" rx="4"/></g>
+          <!-- 紅毯 -->
+          <rect x="449" y="206" width="48" height="292" rx="4" fill="#C92A3E"/>
+          <!-- 主桌 -->
+          <g><circle cx="474" cy="144" r="32" fill="#fff" stroke="#B8924A" stroke-width="2.5"/>
+            <text x="474" y="144" text-anchor="middle" dominant-baseline="central" font-size="17" font-weight="600" fill="#4A3A2A">主</text></g>
+          <!-- 入口、出口 -->
+          <text x="474" y="530" text-anchor="middle" font-size="18" fill="#4A3A2A" font-weight="600">▲ 新人入口</text>
+          <text x="840" y="530" text-anchor="middle" font-size="15" fill="#B5524A" font-weight="600">⇅ 出入口</text>
+          <text x="962" y="400" text-anchor="middle" font-size="14" fill="#8A7A66" writing-mode="tb">無酒精雞尾酒</text>
+          <g id="tables"></g>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i style="background:#F5C26B"></i>男方親友</span>
+        <span><i style="background:#F29BB8"></i>同學・同事</span>
+        <span><i style="background:#6AC4D8"></i>女方親友</span>
+        <span><i style="background:#D3CEC7"></i>預備桌</span>
+      </div>
     </div>
-    <div class="plan-hint">← 左右滑動可看完整平面圖 →</div>
-    <div class="legend">
-      <span><i style="background:#F9BC57"></i>男方親友</span>
-      <span><i style="background:#FF6EC7"></i>同學・同事</span>
-      <span><i style="background:#22BFD8"></i>女方親友</span>
-      <span><i style="background:#C9C5C0"></i>預備桌</span>
-    </div>
+
     <p class="note">查不到或有任何問題，請洽會場入口接待處 ♡</p>
     <div class="foot"><a class="btn" href="index.html">‹ 回婚禮首頁</a></div>
   </div>
@@ -135,7 +162,7 @@
   <p>誠摯地邀請您一同分享喜悅</p>
 </footer>
 
-<script src="seats-data.js?v=1"></script>
+<script src="seats-data.js?v=2"></script>
 <script>
 (function(){
   // 桌號、位置（平面圖座標）、分類 m=男方 f=同學同事 b=女方 r=預備、標籤（陣列代表兩行）
@@ -144,32 +171,53 @@
     [9,665,178,'f','9泳池'],[10,664,272,'f','10泳池'],[11,663,370,'f',['11','研究所']],[12,663,454,'f',['12','NOVA']],
     [13,590,202,'f','13泳池'],[14,566,280,'f',['14大學','研究所']],[15,566,370,'f','15大學'],[16,566,456,'f',['16','NOVA']],
     [17,388,198,'f','17DM'],[18,395,278,'f','18DM'],[19,395,358,'f','19DM'],[21,303,162,'f','21DM'],[22,305,248,'f','22DM'],
-    [20,396,448,'b'],[23,294,336,'b'],[24,294,428,'b'],[25,216,206,'b'],[26,217,384,'b'],[27,128,150,'b'],
-    [28,140,280,'b'],[29,106,346,'b'],[30,40,208,'b'],[31,40,418,'b'],[32,124,448,'r','32預']
+    [20,396,448,'b',['20女方','親戚']],[23,294,336,'b','23朋友'],[24,294,428,'b',['24女方','親戚']],[25,216,206,'b',['25','蔡昌學']],[26,217,384,'b','26方鼎'],[27,128,150,'b',['27','林哲揚']],
+    [28,140,280,'b',['28','馮醫師']],[29,106,346,'b','29安心'],[30,40,208,'b','30瑞合'],[31,40,418,'b',['31','EMBA']],[32,124,448,'r','32預']
   ];
-  var NS = 'http://www.w3.org/2000/svg', g = document.getElementById('tables'), el = {};
+  var NS = 'http://www.w3.org/2000/svg', g = document.getElementById('tables'), el = {}, meta = {};
   function mk(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
   T.forEach(function(t){
     var grp = mk('g', {'class': 't ' + t[3], id: 't' + t[0]}, g);
-    mk('circle', {'class': 'ring', cx: t[1], cy: t[2], r: 34}, grp);
-    mk('circle', {cx: t[1], cy: t[2], r: 34}, grp);
+    mk('circle', {'class': 'ring', cx: t[1], cy: t[2], r: 35}, grp);
+    mk('circle', {cx: t[1], cy: t[2], r: 35}, grp);
     var label = t[4] || String(t[0]);
     if (Array.isArray(label)) {
       var a = mk('text', {x: t[1], y: t[2] - 9}, grp); a.textContent = label[0];
       var b = mk('text', {x: t[1], y: t[2] + 10}, grp); b.textContent = label[1];
-    } else { var x = mk('text', {x: t[1], y: t[2]}, grp); x.textContent = label; }
+    } else {
+      var x = mk('text', {x: t[1], y: t[2], 'class': t[4] ? '' : 'num'}, grp); x.textContent = label;
+    }
     el[t[0]] = grp;
+    meta[t[0]] = {x: t[1], label: Array.isArray(label) ? label.join('') : label};
   });
 
   var SALT = 'hj-wedding-2027|', data = window.SEATS || {h: {}, n: {}};
   var res = document.getElementById('res'), plan = document.getElementById('plan'), q = document.getElementById('q');
+  var zoomBtn = document.getElementById('zoomBtn'), planTitle = document.getElementById('planTitle'), lastTable = null;
+
+  function centerTable(t){
+    if (!plan.classList.contains('zoom') || !t || !meta[t]) return;
+    var svg = plan.querySelector('svg');
+    plan.scrollLeft = (meta[t].x / 1000) * svg.clientWidth - plan.clientWidth / 2;
+  }
+  function setZoom(on){
+    plan.classList.toggle('zoom', on);
+    zoomBtn.classList.toggle('on', on);
+    zoomBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    zoomBtn.textContent = on ? '還原全圖' : '放大細看';
+    planTitle.textContent = on ? '← 左右滑動查看座位 →' : '高雄洲際酒店 3F 大宴會廳';
+    if (on && lastTable) setTimeout(function(){ centerTable(lastTable); }, 30);
+    else if (!on) plan.scrollLeft = 0;
+  }
+  zoomBtn.addEventListener('click', function(){ setZoom(!plan.classList.contains('zoom')); });
+
   function norm(s){ return s.replace(/\s+/g, '').toLowerCase(); }
   function hash(s){
     return crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + norm(s))).then(function(buf){
       return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('').slice(0, 16);
     });
   }
-  function clear(){ plan.classList.remove('found'); for (var k in el) el[k].classList.remove('on'); }
+  function clear(){ plan.classList.remove('found'); for (var k in el) el[k].classList.remove('on'); lastTable = null; }
   function esc(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function search(name){
     clear();
@@ -180,16 +228,16 @@
         res.innerHTML = '<span class="miss">查不到「' + esc(name.trim()) + '」</span><br><span class="muted">請確認是否為完整姓名，或洽接待處</span>';
         return;
       }
+      lastTable = ts[0];
       plan.classList.add('found');
       ts.forEach(function(t){ if (el[t]) el[t].classList.add('on'); });
       res.innerHTML = esc(name.trim()) + '，您的座位在<br>' +
-        ts.map(function(t){ return '<strong>第 ' + t + ' 桌</strong>'; }).join(' 或 ') +
+        ts.map(function(t){
+          var tag = meta[t] && meta[t].label !== String(t) ? '<span class="sub">(' + esc(meta[t].label) + ')</span>' : '';
+          return '<strong>第 ' + t + ' 桌</strong>' + tag;
+        }).join(' 或 ') +
         (ts.length > 1 ? '<br><span class="muted">有同名的賓客，請洽接待處確認</span>' : '<br><span class="muted">下方平面圖紅圈處</span>');
-      if (window.innerWidth < 700 && el[ts[0]]) {
-        var c = el[ts[0]].querySelector('circle'), svg = plan.querySelector('svg');
-        plan.scrollLeft = (c.cx.baseVal.value / 1000) * svg.clientWidth - plan.clientWidth / 2;
-      }
-      plan.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+      centerTable(lastTable);
     });
   }
   document.getElementById('f').addEventListener('submit', function(e){ e.preventDefault(); q.blur(); search(q.value); history.replaceState(null, '', q.value.trim() ? '#' + encodeURIComponent(q.value.trim()) : location.pathname); });
