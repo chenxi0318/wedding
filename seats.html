@@ -238,15 +238,22 @@
       lastTable = ts[0];
       plan.classList.add('found');
       ts.forEach(function(t){ if (el[t]) el[t].classList.add('on'); });
-      var multi = ts.length > 1;
-      res.innerHTML = esc(name.trim()) + '，您的座位在<br>' +
-        ts.map(function(t){
-          var m = meta[t] || {};
-          var info = multi ? [m.side, m.label].filter(Boolean).join('・') : (m.label || '');
-          var tag = info ? '<span class="sub">(' + esc(info) + ')</span>' : '';
-          return '<strong>第 ' + t + ' 桌</strong>' + tag;
-        }).join('<br>') +
-        (multi ? '<br><span class="muted">同名出現在多桌，請依男方／女方桌位確認或洽接待處</span>' : '<br><span class="muted">下方平面圖紅圈處</span>');
+      var isFreeGroup = ts.length === 3 && ts[0] === 15 && ts[1] === 16 && ts[2] === 17;
+      var multi = ts.length > 1 && !isFreeGroup;
+      if (isFreeGroup) {
+        res.innerHTML = esc(name.trim()) + '，您的座位在<br>' +
+          '<strong>第 15、16、17 桌</strong><span class="sub">(DM五班)</span>' +
+          '<br><span class="muted">此三桌可自由入座（下方平面圖紅圈處）</span>';
+      } else {
+        res.innerHTML = esc(name.trim()) + '，您的座位在<br>' +
+          ts.map(function(t){
+            var m = meta[t] || {};
+            var info = multi ? [m.side, m.label].filter(Boolean).join('・') : (m.label || '');
+            var tag = info ? '<span class="sub">(' + esc(info) + ')</span>' : '';
+            return '<strong>第 ' + t + ' 桌</strong>' + tag;
+          }).join('<br>') +
+          (multi ? '<br><span class="muted">同名出現在多桌，請依男方／女方桌位確認或洽接待處</span>' : '<br><span class="muted">下方平面圖紅圈處</span>');
+      }
       centerTable(lastTable);
     });
   }
