@@ -58,9 +58,9 @@
   .plan svg{display:block;width:100%;height:auto;font-family:"Noto Serif TC",serif}
   .plan.zoom svg{min-width:740px}
   .t circle{stroke:#fff;stroke-width:3;transition:.3s}
-  .t text{fill:#3A2C1E;font-size:14px;font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
-  .t text.num{font-size:16px}
-  .t.m circle{fill:#F5C26B}.t.f circle{fill:#F29BB8}.t.b circle{fill:#6AC4D8}.t.r circle{fill:#D3CEC7}
+  .t text{fill:#3A2C1E;font-size:13px;font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+  .t text.num{font-size:15px}
+  .t.m circle{fill:#F5C26B}.t.c circle{fill:#6AC4D8}.t.p circle{fill:#DFA6E8}.t.o circle{fill:#F5B062}.t.g circle{fill:#A8E063}.t.r circle{fill:#D3CEC7}
   .plan.found .t:not(.on){opacity:.26}
   .t.on circle{stroke:#D93829;stroke-width:5}
   .t.on .ring{fill:none;stroke:#D93829;stroke-width:4;animation:pulse 1.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -140,14 +140,16 @@
           <!-- 入口、出口 -->
           <text x="474" y="530" text-anchor="middle" font-size="18" fill="#4A3A2A" font-weight="600">▲ 新人入口</text>
           <text x="840" y="530" text-anchor="middle" font-size="15" fill="#B5524A" font-weight="600">⇅ 出入口</text>
-          <text x="962" y="400" text-anchor="middle" font-size="14" fill="#8A7A66" writing-mode="tb">無酒精雞尾酒</text>
+          <text x="965" y="345" text-anchor="middle" font-size="14" fill="#8A7A66" writing-mode="tb">無酒精雞尾酒</text>
           <g id="tables"></g>
         </svg>
       </div>
       <div class="legend">
         <span><i style="background:#F5C26B"></i>男方親友</span>
-        <span><i style="background:#F29BB8"></i>同學・同事</span>
-        <span><i style="background:#6AC4D8"></i>女方親友</span>
+        <span><i style="background:#6AC4D8"></i>男方同學・同事</span>
+        <span><i style="background:#DFA6E8"></i>朋友・同事・花童</span>
+        <span><i style="background:#F5B062"></i>女方職場・醫師</span>
+        <span><i style="background:#A8E063"></i>女方親戚・EMBA</span>
         <span><i style="background:#D3CEC7"></i>預備桌</span>
       </div>
     </div>
@@ -162,17 +164,21 @@
   <p>誠摯地邀請您一同分享喜悅</p>
 </footer>
 
-<script src="seats-data.js?v=2"></script>
+<script src="seats-data.js?v=3"></script>
 <script>
 (function(){
-  // 桌號、位置（平面圖座標）、分類 m=男方 f=同學同事 b=女方 r=預備、標籤（陣列代表兩行）
+  // 桌號、位置（平面圖座標）、分類 m=男方親友 c=男方同學同事 p=朋友同事花童 o=女方職場醫師 g=女方親戚EMBA r=預備、標籤（陣列代表兩行）
   var T = [
-    [1,845,166,'m'],[2,925,238,'m'],[3,880,336,'m'],[5,820,272,'m'],[6,852,424,'m'],[7,742,212,'m'],[8,742,414,'m'],
-    [9,665,178,'f','9泳池'],[10,664,272,'f','10泳池'],[11,663,370,'f',['11','研究所']],[12,663,454,'f',['12','NOVA']],
-    [13,590,202,'f','13泳池'],[14,566,280,'f',['14大學','研究所']],[15,566,370,'f','15大學'],[16,566,456,'f',['16','NOVA']],
-    [17,388,198,'f','17DM'],[18,395,278,'f','18DM'],[19,395,358,'f','19DM'],[21,303,162,'f','21DM'],[22,305,248,'f','22DM'],
-    [20,396,448,'b',['20女方','親戚']],[23,294,336,'b','23朋友'],[24,294,428,'b',['24女方','親戚']],[25,216,206,'b',['25','蔡昌學']],[26,217,384,'b','26方鼎'],[27,128,150,'b',['27','林哲揚']],
-    [28,140,280,'b',['28','馮醫師']],[29,106,346,'b','29安心'],[30,40,208,'b','30瑞合'],[31,40,418,'b',['31','EMBA']],[32,124,448,'r','32預']
+    [1,855,108,'m',['1男方媽','親友1']],[2,845,196,'m',['2男方媽','親友2']],[3,932,248,'m',['3男方爸','親友3']],
+    [10,670,196,'m',['10男方','爸親友1']],[8,756,224,'m',['8男方爸','親友2']],[14,592,224,'m',['14男方父','親天二']],
+    [5,845,296,'c',['5','文化大學']],[6,845,392,'c',['6DM','3A朋友']],[7,924,448,'r','7預備'],
+    [9,756,434,'c',['9','NOVA同事']],[11,668,296,'c',['11','MIT_LAB']],[12,668,386,'p',['12','DM2A']],
+    [13,668,472,'c',['13','NOVA同事']],[15,572,304,'c',['15','DM五班']],[16,572,388,'c',['16','DM五班']],[17,572,472,'c',['17','DM五班']],
+    [18,396,222,'p',['18','羊']],[19,396,304,'p','19花童'],[20,396,388,'p','20同事'],[21,396,472,'p','21朋友'],
+    [22,302,184,'o','22方鼎'],[23,302,272,'o','23安心'],[24,302,360,'o',['24','皮膚科']],[25,302,448,'g',['25','女親戚']],
+    [26,214,232,'o',['26','心臟']],[27,214,412,'g',['27','EMBA']],
+    [28,68,174,'o',['28','診所']],[29,130,248,'o',['29','蔡昌學']],[30,68,316,'o',['30','瑞合']],
+    [31,132,382,'g',['31','女親戚']],[32,48,448,'g',['32','女親戚']]
   ];
   var NS = 'http://www.w3.org/2000/svg', g = document.getElementById('tables'), el = {}, meta = {};
   function mk(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
@@ -188,7 +194,10 @@
       var x = mk('text', {x: t[1], y: t[2], 'class': t[4] ? '' : 'num'}, grp); x.textContent = label;
     }
     el[t[0]] = grp;
-    meta[t[0]] = {x: t[1], label: Array.isArray(label) ? label.join('') : label};
+    var side = t[3] === 'r' ? '預備桌' : (t[0] <= 17 ? '男方' : '女方');
+    var rawLbl = Array.isArray(label) ? label.join('') : label;
+    var cleanLbl = rawLbl.replace(new RegExp('^' + t[0]), '');
+    meta[t[0]] = {x: t[1], side: side, label: cleanLbl};
   });
 
   var SALT = 'hj-wedding-2027|', data = window.SEATS || {h: {}, n: {}};
@@ -231,12 +240,15 @@
       lastTable = ts[0];
       plan.classList.add('found');
       ts.forEach(function(t){ if (el[t]) el[t].classList.add('on'); });
+      var multi = ts.length > 1;
       res.innerHTML = esc(name.trim()) + '，您的座位在<br>' +
         ts.map(function(t){
-          var tag = meta[t] && meta[t].label !== String(t) ? '<span class="sub">(' + esc(meta[t].label) + ')</span>' : '';
+          var m = meta[t] || {};
+          var info = multi ? [m.side, m.label].filter(Boolean).join('・') : (m.label || '');
+          var tag = info ? '<span class="sub">(' + esc(info) + ')</span>' : '';
           return '<strong>第 ' + t + ' 桌</strong>' + tag;
-        }).join(' 或 ') +
-        (ts.length > 1 ? '<br><span class="muted">有同名的賓客，請洽接待處確認</span>' : '<br><span class="muted">下方平面圖紅圈處</span>');
+        }).join('<br>') +
+        (multi ? '<br><span class="muted">同名出現在多桌，請依男方／女方桌位確認或洽接待處</span>' : '<br><span class="muted">下方平面圖紅圈處</span>');
       centerTable(lastTable);
     });
   }
