@@ -53,7 +53,7 @@
     content: "";
     position: absolute;
     inset: -45% -55%;
-    background: radial-gradient(circle at 50% 52%, rgba(248, 232, 198, .26) 0%, rgba(120, 200, 170, .12) 42%, rgba(6, 11, 18, 0) 68%);
+    background: radial-gradient(circle at 50% 52%, rgba(180, 225, 255, .24) 0%, rgba(75, 165, 225, .14) 42%, rgba(5, 10, 20, 0) 68%);
     pointer-events: none;
     z-index: 0;
   }
@@ -63,7 +63,7 @@
     width: 100%;
     height: auto;
     display: block;
-    filter: drop-shadow(0 0 22px rgba(255, 240, 210, .32)) drop-shadow(0 18px 36px rgba(0, 0, 0, .55));
+    filter: drop-shadow(0 0 22px rgba(190, 230, 255, .32)) drop-shadow(0 18px 36px rgba(0, 0, 0, .6));
   }
   @keyframes floatSlow {
     0%, 100% { transform: translateY(0px); }
@@ -181,36 +181,36 @@
   let t = 0;
   function render() {
     t += 0.008;
-    // 深邃夜空底色
+    // 深藍夜空底色
     const sky = ctx.createLinearGradient(0, 0, 0, H);
-    sky.addColorStop(0, "#1c1914");
-    sky.addColorStop(0.45, "#0d2424");
-    sky.addColorStop(0.85, "#060c14");
-    sky.addColorStop(1, "#03060a");
+    sky.addColorStop(0, "#101c2d");
+    sky.addColorStop(0.45, "#0d263e");
+    sky.addColorStop(0.85, "#060d18");
+    sky.addColorStop(1, "#02050a");
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, H);
 
-    // 柔光極光帶
+    // 冰藍極光帶
     const bandY = H * (0.42 + 0.04 * Math.sin(t * 0.7));
     const aurora = ctx.createLinearGradient(0, bandY - H * 0.35, 0, bandY + H * 0.35);
-    aurora.addColorStop(0, "rgba(180, 152, 95, 0)");
-    aurora.addColorStop(0.32, "rgba(176, 150, 96, 0.22)");
-    aurora.addColorStop(0.55, "rgba(68, 158, 128, 0.28)");
-    aurora.addColorStop(1, "rgba(6, 12, 20, 0)");
+    aurora.addColorStop(0, "rgba(75, 155, 220, 0)");
+    aurora.addColorStop(0.32, "rgba(68, 148, 215, 0.24)");
+    aurora.addColorStop(0.55, "rgba(95, 185, 240, 0.32)");
+    aurora.addColorStop(1, "rgba(6, 13, 24, 0)");
     ctx.fillStyle = aurora;
     ctx.fillRect(0, 0, W, H);
 
-    // 流動斜向光幕
+    // 流動斜向冰藍光幕
     ctx.save();
     for (const r of rays) {
       r.phase += r.sp;
       const sway = Math.sin(r.phase) * W * 0.03;
       const x = r.x + sway;
       const g = ctx.createLinearGradient(x, 0, x + r.w, H * 0.85);
-      g.addColorStop(0, "rgba(195, 170, 110, 0)");
-      g.addColorStop(0.35, `rgba(185, 165, 115, ${r.alpha})`);
-      g.addColorStop(0.6, `rgba(75, 175, 138, ${r.alpha * 1.15})`);
-      g.addColorStop(1, "rgba(6, 12, 20, 0)");
+      g.addColorStop(0, "rgba(120, 190, 240, 0)");
+      g.addColorStop(0.35, `rgba(95, 175, 235, ${r.alpha})`);
+      g.addColorStop(0.6, `rgba(115, 200, 250, ${r.alpha * 1.25})`);
+      g.addColorStop(1, "rgba(6, 13, 24, 0)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.moveTo(x - W * 0.08, 0);
