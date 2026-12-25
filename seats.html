@@ -60,7 +60,7 @@
   .t circle{stroke:#fff;stroke-width:3;transition:.3s}
   .t text{fill:#3A2C1E;font-size:13px;font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none}
   .t text.num{font-size:15px}
-  .t.m circle{fill:#F5C26B}.t.c circle{fill:#6AC4D8}.t.p circle{fill:#DFA6E8}.t.o circle{fill:#F5B062}.t.g circle{fill:#A8E063}.t.r circle{fill:#D3CEC7}
+  .t.m circle{fill:#6AC4D8}.t.p circle{fill:#DEC9F7}.t.o circle{fill:#F7D560}.t.g circle{fill:#F59CC8}.t.r circle{fill:#D3CEC7}
   .plan.found .t:not(.on){opacity:.26}
   .t.on circle{stroke:#D93829;stroke-width:5}
   .t.on .ring{fill:none;stroke:#D93829;stroke-width:4;animation:pulse 1.5s ease-out infinite;transform-box:fill-box;transform-origin:center}
@@ -144,11 +144,10 @@
         </svg>
       </div>
       <div class="legend">
-        <span><i style="background:#F5C26B"></i>男方親友</span>
-        <span><i style="background:#6AC4D8"></i>男方同學・同事</span>
-        <span><i style="background:#DFA6E8"></i>朋友・同事・花童</span>
-        <span><i style="background:#F5B062"></i>女方職場・醫師</span>
-        <span><i style="background:#A8E063"></i>女方親戚・EMBA</span>
+        <span><i style="background:#6AC4D8"></i>男方親友</span>
+        <span><i style="background:#DEC9F7"></i>同學・同事・花童</span>
+        <span><i style="background:#F7D560"></i>女方職場・醫師</span>
+        <span><i style="background:#F59CC8"></i>女方親戚・EMBA</span>
         <span><i style="background:#D3CEC7"></i>預備桌</span>
       </div>
     </div>
@@ -170,14 +169,14 @@
   var T = [
     [1,855,108,'m',['1男方媽','親友1']],[2,845,196,'m',['2男方媽','親友2']],[3,932,248,'m',['3男方爸','親友3']],
     [10,670,196,'m',['10男方','爸親友1']],[8,756,224,'m',['8男方爸','親友2']],[14,592,224,'m',['14男方父','親天二']],
-    [5,845,296,'c',['5','文化大學']],[6,845,392,'c',['6DM','3A朋友']],[7,924,448,'r','7預備'],
-    [9,756,434,'c',['9','NOVA同事']],[11,668,296,'c',['11','MIT_LAB']],[12,668,386,'p',['12','DM2A']],
-    [13,668,472,'c',['13','NOVA同事']],[15,572,304,'c',['15','DM五班']],[16,572,388,'c',['16','DM五班']],[17,572,472,'c',['17','DM五班']],
-    [18,396,222,'p',['18','羊']],[19,396,304,'p','19花童'],[20,396,388,'p','20同事'],[21,396,472,'p','21朋友'],
-    [22,302,184,'o','22方鼎'],[23,302,272,'o','23安心'],[24,302,360,'o',['24','皮膚科']],[25,302,448,'g',['25','女親戚']],
+    [5,845,296,'p',['5','文化大學']],[6,845,392,'p',['6DM','3A朋友']],[7,924,448,'r','7預備'],
+    [9,756,434,'p',['9','NOVA同事']],[11,668,296,'p',['11','MIT_LAB']],[12,668,386,'p',['12','DM2A']],
+    [13,668,472,'p',['13','NOVA同事']],[15,572,304,'p',['15','DM五班']],[16,572,388,'p',['16','DM五班']],[17,572,472,'p',['17','DM五班']],
+    [18,396,222,'p',['18 羊的','夥伴們']],[19,396,304,'p','19花童'],[20,396,388,'p','20同事'],[21,396,472,'p','21朋友'],
+    [22,302,184,'o','22方鼎'],[23,302,272,'o','23安心'],[24,302,360,'o',['24','皮膚科']],[25,302,448,'g',['25','女方親戚']],
     [26,214,232,'o',['26','心臟']],[27,214,412,'g',['27','EMBA']],
     [28,68,174,'o',['28','診所']],[29,130,248,'o',['29','蔡昌學']],[30,68,316,'o',['30','瑞合']],
-    [31,132,382,'g',['31','女親戚']],[32,48,448,'g',['32','女親戚']]
+    [31,132,382,'g',['31','女方親戚']],[32,48,448,'g',['32','女方親戚']]
   ];
   var NS = 'http://www.w3.org/2000/svg', g = document.getElementById('tables'), el = {}, meta = {};
   function mk(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
