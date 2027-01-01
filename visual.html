@@ -119,6 +119,40 @@
     cursor: pointer;
     backdrop-filter: blur(6px);
   }
+  .corner button.on {
+    border-color: rgba(145, 215, 250, .75);
+    background: rgba(45, 105, 155, .55);
+  }
+  .marquee-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 8;
+    background: rgba(5, 11, 20, .66);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid rgba(175, 225, 255, .18);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 1.2vh 0;
+    cursor: pointer;
+  }
+  .marquee-bar.hidden { display: none; }
+  .marquee-track {
+    display: inline-block;
+    padding-left: 100%;
+    font-family: "Iansui", "Noto Serif TC", serif;
+    font-size: clamp(16px, 2.2vh, 26px);
+    letter-spacing: .12em;
+    color: rgba(245, 250, 255, .94);
+    text-shadow: 0 2px 12px rgba(95, 185, 240, .45);
+    animation: mqScroll 26s linear infinite;
+  }
+  .marquee-bar:hover .marquee-track { animation-play-state: paused; }
+  @keyframes mqScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
   @media (max-width: 780px) {
     .stage { flex-direction: column; gap: 3vh; }
     .art { width: min(72vw, 42vh); }
@@ -131,8 +165,14 @@
 <canvas id="bg"></canvas>
 
 <div class="corner">
+  <button id="mqBtn" type="button">📜 跑馬燈：開</button>
+  <button id="mqEditBtn" type="button">✏️ 改字</button>
   <button id="fsBtn" type="button">⛶ 全螢幕</button>
   <a href="index.html">‹ 回網站</a>
+</div>
+
+<div class="marquee-bar" id="mqBar" title="點擊可修改跑馬燈文字">
+  <div class="marquee-track" id="mqTrack"></div>
 </div>
 
 <div class="stage">
@@ -151,6 +191,72 @@
     if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
     else document.exitFullscreen?.().catch(() => {});
   };
+
+  // 跑馬燈開關與文字設定（優先順序：網址 ?marquee= > 瀏覽器暫時改字 > marquee.txt）
+  const DEFAULT_MQ = "✨ 歡迎蒞臨 劉晉華 & 陸宣均 婚禮晚宴 ✨   ｜   🎉 熱烈歡迎 天二科技 廖董事長 蒞臨同慶 🎉";
+  const mqBar = document.getElementById("mqBar");
+  const mqTrack = document.getElementById("mqTrack");
+  const mqBtn = document.getElementById("mqBtn");
+  const mqEditBtn = document.getElementById("mqEditBtn");
+  const urlMq = new URLSearchParams(location.search).get("marquee");
+
+  let mqOn = localStorage.getItem("wv_marquee_on") !== "0";
+  let mqOverride = urlMq || localStorage.getItem("wv_marquee_text") || "";
+  let mqFromFile = DEFAULT_MQ;
+
+  function currentMqText() {
+    return mqOverride || mqFromFile;
+  }
+
+  function renderMarquee() {
+    const txt = currentMqText();
+    mqBar.classList.toggle("hidden", !mqOn);
+    mqBtn.textContent = mqOn ? "📜 跑馬燈：開" : "📜 跑馬燈：關";
+    mqBtn.classList.toggle("on", mqOn);
+    if (mqTrack.textContent !== txt) {
+      mqTrack.textContent = txt;
+      const sec = Math.max(18, Math.min(60, Math.round(txt.length * 0.35)));
+      mqTrack.style.animationDuration = sec + "s";
+    }
+  }
+
+  async function loadMarqueeFile() {
+    try {
+      const r = await fetch("marquee.txt?v=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const raw = await r.text();
+      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith("#"));
+      if (lines.length) {
+        mqFromFile = lines.join("　　｜　　");
+        renderMarquee();
+      }
+    } catch (e) {}
+  }
+
+  mqBtn.onclick = () => {
+    mqOn = !mqOn;
+    try { localStorage.setItem("wv_marquee_on", mqOn ? "1" : "0"); } catch (e) {}
+    renderMarquee();
+  };
+  function editMarquee() {
+    const next = prompt("請輸入臨時跑馬燈文字（留空則恢復讀取 marquee.txt）：", currentMqText());
+    if (next === null) return;
+    mqOverride = next.trim();
+    try {
+      if (mqOverride) localStorage.setItem("wv_marquee_text", mqOverride);
+      else localStorage.removeItem("wv_marquee_text");
+    } catch (e) {}
+    if (!mqOn) {
+      mqOn = true;
+      try { localStorage.setItem("wv_marquee_on", "1"); } catch (e) {}
+    }
+    renderMarquee();
+  }
+  mqEditBtn.onclick = editMarquee;
+  mqBar.onclick = editMarquee;
+  renderMarquee();
+  loadMarqueeFile();
+  setInterval(loadMarqueeFile, 30000);
 
   const cvs = document.getElementById("bg");
   const ctx = cvs.getContext("2d");
