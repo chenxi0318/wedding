@@ -98,15 +98,16 @@
   }
   .corner {
     position: fixed;
-    bottom: 16px;
-    right: 18px;
+    bottom: 0;
+    right: 0;
+    padding: 20px 18px 16px 28px;
     z-index: 10;
     display: flex;
     gap: 8px;
     opacity: 0;
     transition: opacity .3s ease;
   }
-  body:hover .corner, .corner:focus-within { opacity: .85; }
+  .corner:hover, .corner:focus-within { opacity: .9; }
   .corner a, .corner button {
     background: rgba(15, 22, 32, .65);
     color: #fff;
